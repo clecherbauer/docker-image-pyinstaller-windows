@@ -79,6 +79,7 @@ WORKDIR /wine/drive_c/src/
 RUN mkdir -p /wine/drive_c/tmp
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
 
 WORKDIR /app
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
