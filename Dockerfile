@@ -10,8 +10,8 @@ RUN set -x \
     && dpkg --add-architecture i386 \
     && apt-get update -qy \
     && apt-get install --no-install-recommends -qfy apt-transport-https software-properties-common wget rename \
-    && wget -nc https://dl.winehq.org/wine-builds/winehq.key \
-    && mv winehq.key /usr/share/keyrings/winehq-archive.key \
+    && mkdir -pm755 /etc/apt/keyrings \
+    && wget -O /etc/apt/keyrings/winehq-archive.key https://dl.winehq.org/wine-builds/winehq.key \
     && wget -nc https://dl.winehq.org/wine-builds/ubuntu/dists/focal/winehq-focal.sources \
     && mv winehq-focal.sources /etc/apt/sources.list.d/ \
     && apt-get update -qy \
